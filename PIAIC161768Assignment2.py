@@ -54,7 +54,7 @@ def function2():
     x = np.arange(10,37,dtype=np.float64).reshape((3,3,3))     #wrtie your code here
 
 
-    return x,
+    return x
     """
     Expected: out put
 array([[[10., 11., 12.],
@@ -82,7 +82,7 @@ def function3():
      [35,  70, 105, 140, 175, 210, 245, 280, 315, 350, 385, 420, 455,
        490, 525, 560, 595, 630, 665, 700, 735, 770, 805, 840, 875, 910,
        945, 980] 
-    """ 
+    """
     
 #task4
 def function4():
@@ -91,19 +91,19 @@ def function4():
     arr = np.arange(9).reshape(3,3)
     arr[:, [0, 1]] = arr[:, [1, 0]]
   
-    return arr,#wrtie your code here
+    return arr  #wrtie your code here
     """
     Expected Output:
           array([[1, 0, 2],
                 [4, 3, 5],
                 [7, 6, 8]])
-    """ 
+    """
     
 #task5
 def function5():
     #Create a null vector of size 20 with 4 rows and 5 columns with numpy function
    
-    z = np.zeros(shape=(4,5)).astype(int)#wrtie your code here
+    z = np.zeros((4, 5), dtype=int)#wrtie your code here
   
     return z
     """
@@ -112,15 +112,15 @@ def function5():
                 [0, 0, 0, 0, 0],
                 [0, 0, 0, 0, 0],
                 [0, 0, 0, 0, 0]])
-    """ 
+    """
 
 #task6
 def function6():
     # Create a null vector of size 10 but the fifth and eighth value which is 10,20 respectively
    
-    arr =np.arange(10) #wrtie your code here
+    arr = np.zeros(10, dtype=int) #wrtie your code here
     arr[4] = 10
-    arr[8] = 20
+    arr[7] = 20
   
     return arr
    
@@ -129,14 +129,14 @@ def function6():
 def function7():
     #  Create an array of zeros with the same shape and type as X. Dont use reshape method
     x = np.arange(4, dtype=np.int64)
-    x[x] = 0
+    x = np.zeros_like(x)
   
-    return x, #write your code here
+    return x  #write your code here
 
     """
     Expected Output:
           array([0, 0, 0, 0], dtype=int64)
-    """ 
+    """
 
 #task8
 def function8():
@@ -144,13 +144,13 @@ def function8():
     
     x = np.full((2,5),6,dtype=np.uint32) #write your code here
   
-    return x,
+    return x
 
-     """
+    """
      Expected Output:
               array([[6, 6, 6, 6, 6],
                      [6, 6, 6, 6, 6]], dtype=uint32)
-     """ 
+    """
     
 #task9
 def function9():
@@ -158,15 +158,15 @@ def function9():
     
     a = np.arange(2,102,2)# write your code here
   
-    return a,
+    return a
 
-     """
+    """
      Expected Output:
               array([  2,   4,   6,   8,  10,  12,  14,  16,  18,  20,  22,  24,  26,
                     28,  30,  32,  34,  36,  38,  40,  42,  44,  46,  48,  50,  52,
                     54,  56,  58,  60,  62,  64,  66,  68,  70,  72,  74,  76,  78,
                     80,  82,  84,  86,  88,  90,  92,  94,  96,  98, 100])
-     """ 
+    """
     
 #task10
 def function10():
@@ -178,12 +178,12 @@ def function10():
   
     return subt
 
-     """
+    """
      Expected Output:
                array([[2 2 2]
                       [2 2 2]
                       [2 2 2]])
-     """ 
+    """
     
     
 #task11
@@ -191,16 +191,14 @@ def function11():
     # Replace all odd numbers in arr with -1 without changing arr.
     
     arr = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
-    ans = arr[arr % 2 == 1]
-    arr[ans] = -1
-    ans = arr #write your code here
+    ans = np.where(arr % 2 == 1, -1, arr) #write your code here
   
     return ans
 
-     """
+    """
      Expected Output:
               array([ 0, -1,  2, -1,  4, -1,  6, -1,  8, -1])
-     """ 
+    """
     
 #task12
 def function12():
@@ -210,12 +208,12 @@ def function12():
     arr = np.array([1,2,3])
     ans = np.r_[np.repeat(arr, 3), np.tile(arr, 3)]#write your code here
   
-    return ans,
+    return ans
 
-     """
+    """
      Expected Output:
               array([1, 1, 1, 2, 2, 2, 3, 3, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3])
-     """ 
+    """
 
 #task13
 def function13():
@@ -227,10 +225,10 @@ def function13():
   
     return ans
 
-     """
+    """
      Expected Output:
               array([6, 9])
-     """ 
+    """
 
 #task14
 def function14():
@@ -244,13 +242,13 @@ def function14():
   
     return ans
 
-     """
+    """
      Expected Output:
        [array([[10, 11, 12],[13, 14, 15]]), 
         array([[16, 17, 18],[19, 20, 21]]), 
         array([[22, 23, 24],[25, 26, 27]]), 
         array([[28, 29, 30],[31, 32, 33]])]
-     """ 
+    """
     
 #task15
 def function15():
@@ -260,14 +258,14 @@ def function15():
     arr = np.array([[ 8,  2, -2],[-4,  1,  7],[ 6,  3,  9]])
     ans = arr[np.argsort(arr[:, 1])]#write your code here
   
-    return ans,
+    return ans
 
-     """
+    """
      Expected Output:
            array([[-4,  1,  7],
                    [ 8,  2, -2],
                    [ 6,  3,  9]])
-     """ 
+    """
     
 #task16
 def function16():
@@ -276,18 +274,18 @@ def function16():
     
     x = np.array([[1], [2], [3]])
     y = np.array([[2], [3], [4]])
-    ans = np.concatenate((x, y),axis=1)#write your code here
+    ans = np.dstack((x, y))#write your code here
   
     return ans
 
-     """
+    """
      Expected Output:
                 [[[1 2]]
 
                  [[2 3]]
 
                  [[3 4]]]
-     """ 
+    """
     
     
 #Task17
@@ -296,12 +294,10 @@ def function17():
     # otherwise it will be replaced with "NO"
     # Hint: np.where
     arr = np.arange(1,10*10+1).reshape((10,10))
-    ans = arr[arr % 3 == 0]
-    ans = ans[ans % 5 == 0]
-    x = np.in1d(arr, ans)
-    x = x.astype(int)
-    a = np.where(x == 1, "Yes", "No")
-    return a,          # Write Your Code HERE
+    ans = arr % 3 == 0
+    x = ans & (arr % 5 == 0)
+    a = np.where(x, "YES", "NO")
+    return a           # Write Your Code HERE
 
 #Excpected Out
 """
@@ -323,8 +319,8 @@ def function18():
     # count values of "students" are exist in "piaic"
     piaic = np.arange(100)
     students = np.array([5,20,50,200,301,7001])
-    x = [x for x in students if x not in piaic]
-    x = len(x) # Write you code Here
+    x = np.isin(students, piaic)
+    x = np.count_nonzero(x) # Write you code Here
     return x
 
     #Expected output: 3
@@ -340,10 +336,11 @@ def function19():
 
     X = np.arange(1, 26) # Write your code here
     X = X.reshape(5, 5)
-    W = X  # Write your code here
+    W = X.copy()  # Write your code here
     W = np.transpose(W)
     b = 5  # Write your code here
-    output = (X*W)+b,    # Write your code here
+    output = (X * W) + b    # Write your code here
+    return output
 
     #expected output
     """
@@ -362,6 +359,6 @@ def fucntion20():
     def abc(x):
         return x*2+3-2
 
-    return abc(x),#Write your Code here
+    return abc(x)  #Write your Code here
 #Expected Output: array([ 3,  5,  7,  9, 11, 13, 15, 17, 19, 21])
 #--------------------------X-----------------------------X-----------------------------X----------------------------X---------------------
